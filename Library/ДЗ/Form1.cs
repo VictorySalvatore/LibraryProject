@@ -17,10 +17,10 @@ namespace Library
     public partial class Form1 : Form
     {
         private LibraryService m;
-        public Form1()
+        public Form1(LibraryService manager)
         {
             InitializeComponent();
-            m = new LibraryManager();
+            m = manager;
             m.DataChanged += M_DataChanged;
             try
             {
@@ -127,11 +127,7 @@ namespace Library
                 if (cmbViewMode.Text == "Книги" && listBox1.SelectedIndex != -1)
                 {
                     var b = m.Books[listBox1.SelectedIndex];
-                    b.Author = textBox2.Text; 
-                    b.Title = textBox3.Text;
-                    b.Year = int.Parse(textBox4.Text);
-                    b.Total = int.Parse(textBox5.Text);
-                    m.UpdateBook(b);
+                    m.UpdateBook(b.UDC, textBox2.Text, textBox3.Text, int.Parse(textBox4.Text), int.Parse(textBox5.Text));
                     MessageBox.Show("Книга обновлена");
                 }
                 else if (cmbViewMode.Text == "Читатели" && listBox1.SelectedIndex != -1)

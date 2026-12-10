@@ -249,6 +249,10 @@ namespace Library
             }
             return cache;
         }
+        public void InvalidateCache()
+        {
+            cache = null;
+        }
     }
     public interface BooksCsv // Adapter
     {
@@ -281,16 +285,19 @@ namespace Library
                 if (line == "") continue;
                 string[] parts = line.Split(';');
                 if (parts.Length < 6) continue;
-                Book b = new Book();
-                b.UDC = parts[0];
-                b.Author = parts[1];
-                b.Title = parts[2];
-                int y;
-                if (int.TryParse(parts[3], out y) == true) b.Year = y;
-                int tot;
-                if (int.TryParse(parts[4], out tot) == true) b.Total = tot;
-                int now;
-                if (int.TryParse(parts[5], out now) == true) b.Now = now;
+                int y = 0;
+                if (int.TryParse(parts[3], out y) == false) continue;
+                int tot = 0;
+                if (int.TryParse(parts[4], out tot) == false) continue;
+                int now = 0;
+                if (int.TryParse(parts[5], out now) == false) continue;
+                Book b = new Book(parts[0], parts[1], parts[2], y, tot);
+                int issCount = tot - now;
+                for (int j = 0; j < issCount; j++)
+                {
+                    b.TakeOne();
+                }
+
                 result.Add(b);
             }
             return result;

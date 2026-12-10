@@ -22,9 +22,9 @@ namespace Library
         [Column("year")]
         public int Year { get; set; } = DateTime.Now.Year;
         [Column("total")]
-        public int Total { get; set; }
+        public int Total { get; private set; }
         [Column("now_available")]
-        public int Now { get; set; }
+        public int Now { get; private set; }
         public Book() { }
         public Book(string udc, string author, string title, int year, int total)
         {
@@ -34,6 +34,29 @@ namespace Library
             Year = year;
             Total = total;
             Now = total;
+        }
+        public void TakeOne()
+        {
+            if (Now <= 0)
+                throw new InvalidOperationException("Нет доступных экземпляров для выдачи");
+            Now -= 1;
+        }
+        public void ReturnOne()
+        {
+            if (Now >= Total)
+                throw new InvalidOperationException("Все экземпляры уже возвращены");
+            Now += 1;
+        }
+        public void UpdateInfo(string author, string title, int year, int newTotal)
+        {
+            int iss = Total - Now;
+            if (newTotal < iss)
+                throw new InvalidOperationException("Нельзя установить количество меньше, чем уже выдано");
+            Author = author;
+            Title = title;
+            Year = year;
+            Total = newTotal;
+            Now = newTotal - iss;
         }
         public override string ToString()
         {

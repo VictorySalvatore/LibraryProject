@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices.ComTypes;
-using System.Runtime.Remoting.Contexts;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
@@ -21,7 +19,7 @@ namespace Library
         Book FindBook(string udc);
         Reader FindReader(int id);
         void AddBook(Book b);
-        void UpdateBook(Book b);
+        void UpdateBook(string udc, string author, string title, int year, int newTotal);
         void RemoveBook(string udc);
         void AddReader(Reader r);
         void UpdateReader(Reader r);
@@ -48,6 +46,14 @@ namespace Library
         private int nextReaderId = 1;
         private int nextLoanId = 1;
         public event EventHandler DataChanged;
+        private Report cachedReport;
+        public LibraryManager()
+        {
+            books = new List<Book>();
+            readers = new List<Reader>();
+            loans = new List<Loan>();
+            cachedReport = new CachedReport(new RealReport(loans));
+        }
         public List<Book> Books // копии для защиты
         {
             get
@@ -91,22 +97,24 @@ namespace Library
             if (exist != null) throw new LibraryException("Книга с УДК " + b.UDC + " уже есть");
             books.Add(b);
             Logger.I.Log("INFO", "Добавили книгу " + b.UDC);
+            if (cachedReport is CachedReport) ((CachedReport)cachedReport).InvalidateCache();
             OnChanged();
         }
 
-        public void UpdateBook(Book b)
+        public void UpdateBook(string udc, string author, string title, int year, int newTotal)
         {
-            Book exist = this.FindBook(b.UDC);
+            Book exist = this.FindBook(udc);
             if (exist == null) throw new LibraryException("Книга не найдена");
-            int oldNow = exist.Now;
-            exist.Author = b.Author;
-            exist.Title = b.Title;
-            exist.Year = b.Year;
-            int diff = b.Total - exist.Total;
-            exist.Total = b.Total;
-            exist.Now = oldNow + diff;
-            if (exist.Now < 0) exist.Now = 0;
-            if (exist.Now > exist.Total) exist.Now = exist.Total;
+            try
+            {
+                exist.UpdateInfo(author, title, year, newTotal);
+            }
+            catch (InvalidOperationException ex)
+            {
+                throw new LibraryException(ex.Message);
+            }
+
+            if (cachedReport is CachedReport) ((CachedReport)cachedReport).InvalidateCache();
             OnChanged();
         }
 
@@ -115,6 +123,7 @@ namespace Library
             Book b = this.FindBook(udc);
             if (b == null) throw new LibraryException("Книга не найдена");
             books.Remove(b);
+            if (cachedReport is CachedReport) ((CachedReport)cachedReport).InvalidateCache();
             OnChanged();
         }
         // Читатели
@@ -173,8 +182,9 @@ namespace Library
                 .Build();
             nextLoanId += 1;
             loans.Add(loan);
-            b.Now -= 1; // -1 доступ. книга
+            b.TakeOne();
             Logger.I.Log("INFO", "Выдали " + udc + " читателю " + readerId);
+            if (cachedReport is CachedReport) ((CachedReport)cachedReport).InvalidateCache();
             OnChanged();
             return loan;
         }
@@ -193,7 +203,11 @@ namespace Library
             if (l.IsReturned) throw new LibraryException("Эта книга уже возвращена");
             l.ReturnedAt = DateTime.Now;
             Book b = this.FindBook(l.BookUdc);
-            if (b != null && b.Now < b.Total) b.Now += 1;
+            if (b != null)
+            {
+                b.ReturnOne();
+            }
+            if (cachedReport is CachedReport) ((CachedReport)cachedReport).InvalidateCache();
             OnChanged();
         }
         public decimal Penalty(int id)
@@ -213,8 +227,7 @@ namespace Library
         // отчет
         public List<Loan> Overdue()
         {
-            Report report = new CachedReport(new RealReport(loans));
-            return report.Build();
+            return cachedReport.Build();
         }
         public string BuildOverdueReportText()
         {
@@ -308,6 +321,7 @@ namespace Library
                 {
                     nextLoanId = loans[loans.Count - 1].Id + 1;
                 }
+                cachedReport = new CachedReport(new RealReport(loans));
                 OnChanged();
             }
             catch (Exception ex) { throw new LibraryException("Ошибка загрузки: " + ex.Message); }
@@ -321,6 +335,7 @@ namespace Library
         {
             BookCsv adapter = new BookCsv();
             books = adapter.Des(File.ReadAllText(path, Encoding.UTF8));
+            cachedReport = new CachedReport(new RealReport(loans));
             OnChanged();
         }
         public void InitializeDefaultData()
