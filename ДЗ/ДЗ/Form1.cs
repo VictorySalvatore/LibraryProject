@@ -230,9 +230,10 @@ namespace Library
                     m.Save("library.dat");
                     m.SaveToDatabase();
                 }
-                catch (Exception ex) 
-                { 
-                    MessageBox.Show("Ошибка при сохранении: " + ex.Message); 
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка при сохранении: " + ex.Message);
+                    e.Cancel = true;
                 }
             }
             else if (result == DialogResult.Cancel)
