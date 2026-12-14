@@ -1,0 +1,24 @@
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Temporary files
+*.tmp
+*.log
+
+# Local database and application data
+*.mdf
+*.ldf
+library.dat
+test_library.dat
+test_library.csv
