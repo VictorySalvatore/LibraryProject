@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\виктория\\Downloads\\ДЗ\\LibraryTests\\LibraryTests.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\виктория\\Downloads\\ДЗ\\LibraryTests\\LibraryTests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\виктория\\Downloads\\ДЗ\\LibraryTests\\LibraryTests.csproj",
+        "projectName": "LibraryTests",
+        "projectPath": "C:\\Users\\виктория\\Downloads\\ДЗ\\LibraryTests\\LibraryTests.csproj",
+        "packagesPath": "C:\\Users\\виктория\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\виктория\\Downloads\\ДЗ\\LibraryTests\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\виктория\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {
+              "C:\\Users\\виктория\\Downloads\\ДЗ\\ДЗ\\Library.csproj": {
+                "projectPath": "C:\\Users\\виктория\\Downloads\\ДЗ\\ДЗ\\Library.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "dependencies": {
+            "EntityFramework": {
+              "target": "Package",
+              "version": "[6.5.2, )"
+            },
+            "FlaUI.Core": {
+              "target": "Package",
+              "version": "[3.2.0, )"
+            },
+            "FlaUI.UIA3": {
+              "target": "Package",
+              "version": "[3.2.0, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.8.0, )"
+            },
+            "NUnit": {
+              "target": "Package",
+              "version": "[3.13.3, )"
+            },
+            "NUnit3TestAdapter": {
+              "target": "Package",
+              "version": "[4.5.0, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\виктория\\Downloads\\ДЗ\\ДЗ\\Library.csproj": {
+      "restore": {
+        "projectUniqueName": "C:\\Users\\виктория\\Downloads\\ДЗ\\ДЗ\\Library.csproj",
+        "projectName": "Library",
+        "projectPath": "C:\\Users\\виктория\\Downloads\\ДЗ\\ДЗ\\Library.csproj",
+        "UsingMicrosoftNETSdk": false,
+        "frameworks": {
+          "net472": {
+            "projectReferences": {}
+          }
+        }
+      },
+      "frameworks": {
+        "net472": {}
+      }
+    }
+  }
+}
