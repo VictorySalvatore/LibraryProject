@@ -122,10 +122,8 @@ namespace LibraryTests
         public void E2E_ApplicationStartsAndAddsBookThroughUI()
         {
             string exePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "Проба.exe");
-            Assert.That(exePath, Is.Not.Null.And.Not.Empty, "Укажи путь к Library.exe в переменной LIBRARY_EXE_PATH");
-            Assert.That(File.Exists(exePath), Is.True, "Файл Library.exe не найден");
+            Assert.That(File.Exists(exePath), Is.True, "Файл не найден");
             string workDir = Path.Combine(Path.GetTempPath(), "LibraryE2E_" + Guid.NewGuid().ToString("N"));
-
             Directory.CreateDirectory(workDir);
             Process process = null;
             try
